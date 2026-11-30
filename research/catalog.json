@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-09",
+  "updated": "2026-11-30",
   "items": [
     {
       "id": "error-bars-for-evals",
@@ -643,6 +643,46 @@
       "venue": "METR blog · Nov 2026",
       "links": [{ "label": "Blog", "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" }],
       "added": "2026-11-09"
+    },
+    {
+      "id": "transport-safe-judge-auditing",
+      "tag": "LLM Judges",
+      "topics": ["judges", "uncertainty"],
+      "title": "Transport-Safe Evaluation of LLM Agents: Trajectory-Dependent Judge Error and Anytime-Valid Auditing",
+      "summary": "Shows that bias-correcting an LLM judge's verdicts with error rates measured once and reused across agents is invalid when judge error depends on the trajectory, then gives an augmented inverse-probability-weighted estimator plus an e-process confidence sequence that stays valid under adaptive auditing and arbitrary stopping.",
+      "venue": "Ameur et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2611.30742" }],
+      "added": "2026-11-30"
+    },
+    {
+      "id": "fractional-response-irt-llm",
+      "tag": "Validity",
+      "topics": ["validity"],
+      "title": "Joint Estimation of Abilities and Item Parameters for Large Language Models Using Probability and Binary Responses: A Fractional-Response IRT Framework",
+      "summary": "Combines probability-of-correct-answer scores and binary correct/incorrect outcomes in one shared two-parameter logistic item response model, estimated by fractional-response quasi-maximum likelihood, to put models evaluated under different protocols (Open LLM Leaderboard vs. HELM on MMLU) on a common ability scale without discarding either data type.",
+      "venue": "Takayama & Shimizu · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2611.33493" }],
+      "added": "2026-11-30"
+    },
+    {
+      "id": "planning-precision-llm-evals",
+      "tag": "Uncertainty",
+      "topics": ["uncertainty"],
+      "title": "How Many Sources, Not Just How Many Problems: Planning the Precision of LLM Evaluations from Earlier Results",
+      "summary": "Uses the classical survey-sampling design effect, with an intraclass correlation estimated from earlier results, to predict before running an eval how much a narrower set of task sources (not just fewer items) inflates a benchmark score's standard deviation; the predicted SD ratio matches held-out measurements on GSM-Symbolic and SWE-bench Verified.",
+      "venue": "Qiu · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2611.33622" }],
+      "added": "2026-11-30"
+    },
+    {
+      "id": "dsarena-human-preference-bradley-terry",
+      "tag": "Comparing Agents",
+      "topics": ["paired", "judges"],
+      "title": "DSArena: Evaluating LLMs as Data Science Agents through Human Preferences",
+      "summary": "Launches an online arena where humans blind-vote between pairs of full data-science-agent reports, fits a Bradley-Terry ranking from 2,038 votes across 12 LLMs, and finds three LLM judges systematically diverge from the human votes on the same pairs, rewarding tool-call and file counts over the figures and page length humans prefer.",
+      "venue": "Sun et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2611.36888" }],
+      "added": "2026-11-30"
     }
   ]
 }

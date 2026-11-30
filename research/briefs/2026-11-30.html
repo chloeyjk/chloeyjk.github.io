@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Weekly brief for the week of 2026-11-30: new work on agent evaluation and statistical methods.">
+  <title>Brief 2026-11-30 — Chloe Yang</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="page-head">
+      <p class="kicker">Weekly brief · 2026-11-30</p>
+      <h1>Transporting judge bias across trajectories, and an IRT scale that mixes probability and binary scores</h1>
+      <p class="lede">4 new entries, 0 updates. The strongest shows that reusing a single LLM-judge error-rate correction across different agents is invalid when the judge's error depends on the trajectory, and fixes it with an augmented IPW estimator plus an anytime-valid confidence sequence.</p>
+      <p class="meta"><a href="/research/briefs/">← All briefs</a> · Covers 2026-11-23 to 2026-11-30</p>
+    </div>
+
+    <div class="prose">
+      <h2>New this week</h2>
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">LLM Judges</span></div>
+        <p class="entry-title"><a href="/research/#transport-safe-judge-auditing">Transport-Safe Evaluation of LLM Agents: Trajectory-Dependent Judge Error and Anytime-Valid Auditing</a></p>
+        <p class="entry-summary"><b>Method:</b> Derives the asymptotic bias from reusing a scalar judge-error correction across agents with different trajectory distributions, then proposes augmented inverse-probability weighting (random or design-aware auditing) and an e-process confidence sequence valid under adaptive auditing and arbitrary stopping.</p>
+        <p class="entry-summary"><b>Why it matters:</b> A lot of agent evaluation quietly assumes a judge's calibration transfers across agents; this paper shows that assumption can produce rankings with almost no correct coverage, and gives a fix with provable guarantees.</p>
+        <span class="entry-venue">Ameur et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2611.30742">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#fractional-response-irt-llm">Joint Estimation of Abilities and Item Parameters for Large Language Models Using Probability and Binary Responses: A Fractional-Response IRT Framework</a></p>
+        <p class="entry-summary"><b>Method:</b> Fits one shared two-parameter logistic item response model to both probability-of-correct-answer scores and binary correct/incorrect outcomes via fractional-response quasi-maximum likelihood, so models evaluated under different protocols land on a common ability scale.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Open LLM Leaderboard-style probability scores and HELM-style binary scores are usually treated as incomparable; this gives a principled way to combine them instead of discarding one, and flags where evaluation-protocol choice shifts the inferred ability.</p>
+        <span class="entry-venue">Takayama & Shimizu · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2611.33493">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Uncertainty</span></div>
+        <p class="entry-title"><a href="/research/#planning-precision-llm-evals">How Many Sources, Not Just How Many Problems: Planning the Precision of LLM Evaluations from Earlier Results</a></p>
+        <p class="entry-summary"><b>Method:</b> Applies the classical survey-sampling design effect, with an intraclass correlation estimated on separate pilot data, to predict how much narrowing the number of distinct task sources (templates, repositories) inflates a benchmark score's standard deviation, before the eval is run.</p>
+        <p class="entry-summary"><b>Why it matters:</b> The predicted SD ratios land close to held-out measurements on GSM-Symbolic and SWE-bench Verified, giving evaluators a cheap pre-run check on whether their design is actually powered for the comparisons they plan to make.</p>
+        <span class="entry-venue">Qiu · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2611.33622">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Comparing Agents</span></div>
+        <p class="entry-title"><a href="/research/#dsarena-human-preference-bradley-terry">DSArena: Evaluating LLMs as Data Science Agents through Human Preferences</a></p>
+        <p class="entry-summary"><b>Method:</b> Fits a Bradley-Terry ranking from 2,038 blind pairwise human votes across 12 data-science agents, then compares the same pairs against three LLM judges to measure where judge preferences diverge from human ones.</p>
+        <p class="entry-summary"><b>Why it matters:</b> The divergence is systematic, not noise: judges reward tool-call and file counts, humans reward figures and page length — a concrete case of judge preferences not standing in for human ones even at scale.</p>
+        <span class="entry-venue">Sun et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2611.36888">[Source]</a></span>
+      </article>
+
+      <h2>Considered, not added</h2>
+      <ul>
+        <li>Towards Realistic Evaluation of Uncertainty Quantification for LLM-Based Recommender Systems (arXiv:2611.33036, 24 Nov 2026): the statistical content is strong, but the system under evaluation is an LLM-based recommender, not agent/LLM capability evaluation — outside this catalog's scope.</li>
+        <li>Comparative Analysis of Agent Evaluation Frameworks: Stability, Detection, and Discovery in Enterprise Analytics Agents (arXiv:2611.14493, 10 Nov 2026): outside this week's 7-day window, and its contribution is an empirical framework comparison (precision/recall/F1) rather than a new statistical method.</li>
+        <li>A Hierarchical Statistical Framework for Evaluating Agent Reliability (arXiv:2611.19614, 14 Nov 2026): a strong fit for this catalog (exact finite-sample variances for pass@k/pass^k) but submitted before this week's window — flagged below for the reviewer.</li>
+        <li>SOTA or Luck? The Winner's Curse in LLM Leaderboards (arXiv:2611.22227, 17 Nov 2026): a strong fit (m-out-of-N bootstrap correction for leaderboard rank bias) but submitted before this week's window — flagged below.</li>
+        <li>Schedule, Rank, Profile: Continuous Evaluation of LLM Agents in Games (arXiv:2611.28368, 20 Nov 2026): a strong fit (adaptive Bradley-Terry scheduling with bootstrap intervals) but submitted before this week's window — flagged below.</li>
+        <li>When Evaluators of AI Agents Disagree (arXiv:2611.14581, 10 Nov 2026): a judge-vs-native-scoring agreement study with a concrete finding (98.2% judge self-consistency but only 56.2% agreement with native scoring), but outside this week's window.</li>
+      </ul>
+
+      <p><b>Note for the reviewer:</b> the previous brief covered through 2026-11-09; this one strictly covers the last 7 days (2026-11-23 to 2026-11-30) as instructed. That leaves roughly two weeks (2026-11-10 to 2026-11-22) unscanned, and the search above surfaced several strong candidates from that gap (listed above). Recommend either a one-off backfill pass over that gap, or treating this as acceptable and moving on — your call.</p>
+    </div>
+
+    <footer class="site-foot">© Chloe Yang · Drafted by an agent, reviewed before publishing. The linked source is the authority.</footer>
+  </div>
+  <script src="/assets/site-nav.js"></script>
+</body>
+</html>
