@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-09",
+  "updated": "2026-11-30",
   "items": [
     {
       "id": "brief-2026-09-29",
@@ -56,6 +56,14 @@
       "summary": "8 new entries, 0 updates. The strongest fits a BIC-selected mixture of Beta distributions to a handful of trials and derives Pass@k, Pass^k, and delta-method confidence intervals in closed form with no extra model calls.",
       "links": [{ "label": "Read brief", "url": "/research/briefs/2026-11-09.html" }],
       "added": "2026-11-09"
+    },
+    {
+      "id": "brief-2026-11-30",
+      "tag": "Weekly",
+      "title": "Week of 2026-11-30: transporting judge bias across trajectories, and an IRT scale that mixes probability and binary scores",
+      "summary": "4 new entries, 0 updates. The strongest shows that reusing a single LLM-judge error-rate correction across different agents is invalid when the judge's error depends on the trajectory, and fixes it with an augmented IPW estimator plus an anytime-valid confidence sequence.",
+      "links": [{ "label": "Read brief", "url": "/research/briefs/2026-11-30.html" }],
+      "added": "2026-11-30"
     }
   ]
 }
