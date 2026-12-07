@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-09",
+  "updated": "2026-12-07",
   "items": [
     {
       "id": "error-bars-for-evals",
@@ -202,7 +202,10 @@
         { "label": "arXiv", "url": "https://arxiv.org/abs/2503.14499" },
         { "label": "Blog", "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" }
       ],
-      "added": "2026-09-28"
+      "added": "2026-09-28",
+      "progress": [
+        { "at": "2026-12-07", "note": "METR's Q4 2026 capability update revises the time-horizon methodology: a new TH2 task suite scores multiple thresholds per task, and a new IRT-based METR Capability Index (MCI) tracks capability on a single scale across benchmarks. Combined TH1.1+TH2 horizons now double roughly every 3.6 months (versus 105 days for TH1.1 alone), while MCI itself shows no strong overall acceleration.", "links": [{ "label": "Blog", "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/" }] }
+      ]
     },
     {
       "id": "swe-bench",
@@ -643,6 +646,76 @@
       "venue": "METR blog · Nov 2026",
       "links": [{ "label": "Blog", "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" }],
       "added": "2026-11-09"
+    },
+    {
+      "id": "hierarchical-agent-reliability-framework",
+      "tag": "Reliability",
+      "topics": ["multi-trial", "uncertainty"],
+      "title": "A Hierarchical Statistical Framework for Evaluating Agent Reliability",
+      "summary": "Organizes agent evaluation into scenario, instance, and sample levels and derives exact finite-sample variance expressions for the unbiased pass@k and pass^k estimators at each level, separating execution noise from task-to-task heterogeneity.",
+      "venue": "Milletarì & Kundu · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2611.19614" }],
+      "added": "2026-12-07"
+    },
+    {
+      "id": "evalstats-small-sample-judge-inference",
+      "tag": "LLM Judges",
+      "topics": ["judges", "uncertainty"],
+      "title": "How to Run Statistics over LLM Judges and Trust the Results: Calibrated Inference for Small-Sample AI Evaluation with evalstats",
+      "summary": "Uses prediction-powered inference, including PPI corrections for Wilcoxon and Mann-Whitney rank tests, to combine LLM-judge scores with a small human-labeled calibration set, and runs Monte Carlo simulations to pick confidence-interval, p-value, and multiple-comparison correction methods that stay valid when N < 100, recommending against bootstrap CIs in that regime.",
+      "venue": "Arawjo · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2609.35815" }],
+      "added": "2026-12-07"
+    },
+    {
+      "id": "sequential-stopping-rules-llm-reasoning",
+      "tag": "Uncertainty",
+      "topics": ["uncertainty", "multi-trial"],
+      "title": "Sequential Stopping Rules for LLM Reasoning",
+      "summary": "Treats deciding when an LLM should stop reasoning or sampling as a sequential testing problem, using test supermartingales (e-processes) with Ville's inequality to keep Type I error controlled at any data-dependent stopping time; certifies 59 of 60 GSM8K self-consistency answers in a worked example.",
+      "venue": "Agbeyegbe & Agbeyegbe · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.04034" }],
+      "added": "2026-12-07"
+    },
+    {
+      "id": "cold-start-benchmark-prediction-shrinkage",
+      "tag": "Validity",
+      "topics": ["validity", "uncertainty"],
+      "title": "Predicting LLM Benchmark Performance from Few Labels: LLM-Rated Item Difficulty and Hierarchical Shrinkage for Cold-Start Evaluation",
+      "summary": "Predicts whether a model answers a benchmark item correctly from a logit-scale sum of a subject prior, an LLM-rated item-difficulty score, and one-parameter logistic corrections fit at the benchmark, subject, and item levels, using hierarchical shrinkage to stabilize estimates when a new benchmark has little revealed data.",
+      "venue": "Patel et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.00540" }],
+      "added": "2026-12-07"
+    },
+    {
+      "id": "harness-advantage-difference-in-differences-audit",
+      "tag": "Comparing Agents",
+      "topics": ["paired", "validity"],
+      "title": "Can Coding-Agent Leaderboards Tell Whether a Harness Advantage Is Model-Specific? An Audit of Terminal-Bench and SWE-bench",
+      "summary": "Frames a coding-harness advantage as a difference-of-differences that needs two models each run under two harnesses, audits public leaderboards for how rarely this complete four-cell comparison exists, then fills the gap with new matched runs on Terminal-Bench and SWE-bench Verified and reports task-paired uncertainty on the result.",
+      "venue": "Tan et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.00693" }],
+      "added": "2026-12-07"
+    },
+    {
+      "id": "paired-answer-verifier-audit",
+      "tag": "Validity",
+      "topics": ["validity", "paired"],
+      "title": "When the Question Changes the Grade: A Paired Benchmark and an Empirical Audit of Mathematical Answer Verifiers",
+      "summary": "Pairs each math problem with two versions of its requirements while holding answers fixed, and separately holds the problem fixed while varying the candidate answer, to check whether automated verifiers' yes/no grading tracks the stated requirement version rather than surface answer matching; a companion audit compares two grading pipelines against publisher labels on 853 archived and 291 unseen responses.",
+      "venue": "Huang & Liu · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.00605" }],
+      "added": "2026-12-07"
+    },
+    {
+      "id": "triage-confidence-calibration-audit",
+      "tag": "Validity",
+      "topics": ["validity", "judges"],
+      "title": "Confident, Not Calibrated: Auditing System-One Decision Models and LLMs for Automated Triage",
+      "summary": "Audits whether a fast decision model's and an LLM's confidence scores actually track their accuracy on intent-classification triage tasks (CLINC150, Banking77, MASSIVE), checking calibration in both directions and whether confidence or repeated-answer agreement can safely support an automate-or-defer decision.",
+      "venue": "Narkhede · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.00235" }],
+      "added": "2026-12-07"
     }
   ]
 }
