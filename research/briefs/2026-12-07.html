@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Weekly brief for the week of 2026-12-07: new work on agent evaluation and statistical methods.">
+  <title>Brief 2026-12-07 — Chloe Yang</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="page-head">
+      <p class="kicker">Weekly brief · 2026-12-07</p>
+      <h1>Exact pass@k variance, small-sample judge inference, and a difference-in-differences audit of leaderboards</h1>
+      <p class="lede">Seven new entries, spanning a closed-form variance decomposition for repeated-trial agent metrics, prediction-powered inference for small-sample judge comparisons, anytime-valid sequential testing for LLM reasoning, and three papers auditing whether benchmarks and verifiers measure what they claim to. No weekly brief was published between 2026-11-09 and today, so this edition widens its window back to 2026-11-09 to catch work from the gap.</p>
+      <p class="meta"><a href="/research/briefs/">← All briefs</a> · Covers 2026-11-09 to 2026-12-07</p>
+    </div>
+
+    <div class="prose">
+      <h2>New this week</h2>
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Reliability</span></div>
+        <p class="entry-title"><a href="/research/#hierarchical-agent-reliability-framework">A Hierarchical Statistical Framework for Evaluating Agent Reliability</a></p>
+        <p class="entry-summary"><b>Method:</b> Derives exact finite-sample variance expressions for the unbiased pass@k and pass^k estimators at each level of a scenario/instance/sample hierarchy.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Separates execution noise (re-running the same task) from genuine task-to-task heterogeneity, instead of lumping both into one number.</p>
+        <span class="entry-venue">Milletarì &amp; Kundu · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2611.19614">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">LLM Judges</span></div>
+        <p class="entry-title"><a href="/research/#evalstats-small-sample-judge-inference">How to Run Statistics over LLM Judges and Trust the Results: Calibrated Inference for Small-Sample AI Evaluation with evalstats</a></p>
+        <p class="entry-summary"><b>Method:</b> Prediction-powered inference, including PPI corrections for Wilcoxon and Mann-Whitney rank tests, plus Monte Carlo simulation to pick valid CI/p-value/multiple-comparison procedures when N &lt; 100.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Most judge-based evaluations run small samples and reach for bootstrap CIs by default; this paper shows that choice is often wrong and gives a drop-in alternative.</p>
+        <span class="entry-venue">Arawjo · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2609.35815">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Uncertainty</span></div>
+        <p class="entry-title"><a href="/research/#sequential-stopping-rules-llm-reasoning">Sequential Stopping Rules for LLM Reasoning</a></p>
+        <p class="entry-summary"><b>Method:</b> Test supermartingales (e-processes) with Ville's inequality, giving anytime-valid Type I error control for deciding when an LLM should stop sampling or reasoning.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Extends the anytime-valid testing toolkit already in this catalog (leaderboard confidence sequences, corruption budgets) to self-consistency certification itself; certifies 59 of 60 GSM8K answers in the paper's worked example.</p>
+        <span class="entry-venue">Agbeyegbe &amp; Agbeyegbe · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.04034">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#cold-start-benchmark-prediction-shrinkage">Predicting LLM Benchmark Performance from Few Labels: LLM-Rated Item Difficulty and Hierarchical Shrinkage for Cold-Start Evaluation</a></p>
+        <p class="entry-summary"><b>Method:</b> A logit-scale additive model combining a subject prior, an LLM-rated item-difficulty score, and one-parameter logistic corrections fit at the benchmark, subject, and item levels, with hierarchical shrinkage stabilizing sparse groups.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Targets the common case of a brand-new benchmark with almost no revealed results yet.</p>
+        <span class="entry-venue">Patel et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.00540">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Comparing Agents</span></div>
+        <p class="entry-title"><a href="/research/#harness-advantage-difference-in-differences-audit">Can Coding-Agent Leaderboards Tell Whether a Harness Advantage Is Model-Specific? An Audit of Terminal-Bench and SWE-bench</a></p>
+        <p class="entry-summary"><b>Method:</b> Frames a harness advantage as a difference-of-differences requiring two models each run under two harnesses, audits public leaderboards for how often that full four-cell comparison actually exists, then fills gaps with new matched runs and reports task-paired uncertainty.</p>
+        <p class="entry-summary"><b>Why it matters:</b> A concrete look at how often leaderboard claims about "which harness is better" are actually supported by the data needed to make that claim.</p>
+        <span class="entry-venue">Tan et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.00693">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#paired-answer-verifier-audit">When the Question Changes the Grade: A Paired Benchmark and an Empirical Audit of Mathematical Answer Verifiers</a></p>
+        <p class="entry-summary"><b>Method:</b> Pairs each problem with two versions of its requirements (answers fixed) and separately holds the problem fixed while varying the candidate answer, checking whether verifier grading tracks the stated requirement rather than surface matching; a companion audit checks two grading pipelines against publisher labels on 853 archived and 291 unseen responses.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Verifier grading is usually treated as ground truth in math-reasoning evals; this measures how often that assumption actually holds.</p>
+        <span class="entry-venue">Huang &amp; Liu · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.00605">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#triage-confidence-calibration-audit">Confident, Not Calibrated: Auditing System-One Decision Models and LLMs for Automated Triage</a></p>
+        <p class="entry-summary"><b>Method:</b> Audits whether a fast decision model's and an LLM's confidence scores track actual accuracy on intent-classification triage (CLINC150, Banking77, MASSIVE), checking calibration in both directions and whether confidence or repeated-answer agreement can support an automate-or-defer decision.</p>
+        <p class="entry-summary"><b>Why it matters:</b> A direct test of whether "the model says it's confident" is a safe signal for automating a decision.</p>
+        <span class="entry-venue">Narkhede · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.00235">[Source]</a></span>
+      </article>
+
+      <h2>Progress</h2>
+      <ul>
+        <li><a href="/research/#metr-time-horizon">Measuring AI Ability to Complete Long Software Tasks</a>: METR's Q4 2026 capability update revises the time-horizon methodology with a new TH2 task suite (multiple score thresholds per task) and a new IRT-based METR Capability Index tracking capability on one scale; combined TH1.1+TH2 horizons now double roughly every 3.6 months versus 105 days for TH1.1 alone, while the index itself shows no strong overall acceleration (<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">source</a>).</li>
+      </ul>
+
+      <h2>Considered, not added</h2>
+      <ul>
+        <li>Accelerate Bench: Evaluating Agents for Application-Level Program Optimization (arXiv 2611.20882): a new agent benchmark reporting Score@1 and speedup counts, with no significance tests, confidence intervals, or variance measures.</li>
+        <li>Agent-as-a-Judge (arXiv 2611.18067): a survey consolidating scores for agentic judges; no specific statistical method is described.</li>
+        <li>One Construct, Many Names: Synonyms Yield Divergent LLM Judgements (arXiv 2612.00597): shows judge rankings shift when a criterion's name is swapped for a synonym, but reports this qualitatively with no agreement statistic.</li>
+        <li>From Hosted Models to Open-Weight Judges: GauntletScore Sovereign Reaches 79.55 on LLM-AggreFact (arXiv 2612.01008): mainly a new open-weight judge/leaderboard submission; its bootstrap confidence interval is a boilerplate check, not a methodological contribution.</li>
+        <li>How we measure alignment (OpenAI, 3 Dec 2026): a conceptual overview of alignment-measurement approaches with no statistical method described.</li>
+      </ul>
+    </div>
+
+    <footer class="site-foot">© Chloe Yang · Drafted by an agent, reviewed before publishing. The linked source is the authority.</footer>
+  </div>
+  <script src="/assets/site-nav.js"></script>
+</body>
+</html>
