@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-09",
+  "updated": "2026-12-14",
   "items": [
     {
       "id": "error-bars-for-evals",
@@ -643,6 +643,56 @@
       "venue": "METR blog · Nov 2026",
       "links": [{ "label": "Blog", "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" }],
       "added": "2026-11-09"
+    },
+    {
+      "id": "judging-robot-arena-vlm",
+      "tag": "Comparing Agents",
+      "topics": ["paired", "judges"],
+      "title": "Judging the Robot Arena: Cheap Video-Language Models versus Human A/B Votes",
+      "summary": "Compares cheap and strong video-language-model judges against human A/B votes on 3,879 real-robot arena sessions, checking agreement rates and the Kendall's-tau stability of the resulting leaderboard; finds the judge-human correlation caps prediction-powered hybrid estimators at about 1.5x the efficiency of human votes alone, so cheap judges can triage an arena but not yet replace it.",
+      "venue": "Bakshi & Bose · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.02846" }],
+      "added": "2026-12-14"
+    },
+    {
+      "id": "majority-vote-judge-panels-hurt",
+      "tag": "LLM Judges",
+      "topics": ["judges"],
+      "title": "When Majority Vote Hurts: LLM-Judge Panels Can Trail a Single Judge under Frozen Evaluation Protocols",
+      "summary": "Tests whether majority-vote LLM-judge panels beat a single judge on a pre-registered agent-trace evaluation, using cross-fitting to select a judge from labeled data and cluster confidence intervals on the resulting accuracy gap; finds a single judge can beat a five-vendor majority, and proves judge accuracy and error dependence are not identifiable from unlabeled votes alone, so panels need labeled auditing rather than trust in agreement.",
+      "venue": "Wang et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.11523" }],
+      "added": "2026-12-14"
+    },
+    {
+      "id": "benchmarks-as-measurement-instruments",
+      "tag": "Uncertainty",
+      "topics": ["uncertainty", "validity"],
+      "title": "Benchmarks as Measurement Instruments: Quantifying Signal and Noise for More Efficient AI Evaluations Under Distribution Shift",
+      "summary": "Applies Generalizability Theory to split benchmark score variation into model signal and measurement error across 127 benchmarks, separating reliability for model comparisons from dependability on new tasks; finds reliability often falls as top models converge (only 44% of eligible benchmarks reliably separate the top ten) and derives a signal-informed item selector that cuts benchmark cost while keeping comparisons reliable.",
+      "venue": "Hardy et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.12308" }],
+      "added": "2026-12-14"
+    },
+    {
+      "id": "trace-contamination-effect-estimation",
+      "tag": "Validity",
+      "topics": ["validity"],
+      "title": "A Randomized Framework for Validating Benchmark Contamination Claims",
+      "summary": "Introduces TRACE, which trains two copies of a model and randomly assigns each benchmark item to one copy during training, so comparing the copies on the same item isolates the causal effect of training-data exposure on accuracy rather than just detecting that exposure happened; finds exposure inflates accuracy on exposed items only above a retention threshold, so detecting contamination alone does not show a benchmark score is inflated.",
+      "venue": "Lbath & Amini · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.13256" }],
+      "added": "2026-12-14"
+    },
+    {
+      "id": "multiplicity-amnesia-data-agents",
+      "tag": "Validity",
+      "topics": ["validity"],
+      "title": "Multiplicity Amnesia and Paralysis in LLM Data Agents",
+      "summary": "Runs pre-registered studies of LLM agents doing open-ended subgroup analysis on synthetic data warehouses with known ground truth, using one-sided Fisher's exact and Holm-corrected tests to score false positives; finds unassisted agents report spurious subgroups from uncorrected multiple testing on most null warehouses, while a multiplicity-tracking ledger or a prompted-statistician baseline controls false positives while still recovering most planted signals.",
+      "venue": "Eldridge et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.15333" }],
+      "added": "2026-12-14"
     }
   ]
 }
