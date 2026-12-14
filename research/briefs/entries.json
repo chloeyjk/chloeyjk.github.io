@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-09",
+  "updated": "2026-12-14",
   "items": [
     {
       "id": "brief-2026-09-29",
@@ -56,6 +56,14 @@
       "summary": "8 new entries, 0 updates. The strongest fits a BIC-selected mixture of Beta distributions to a handful of trials and derives Pass@k, Pass^k, and delta-method confidence intervals in closed form with no extra model calls.",
       "links": [{ "label": "Read brief", "url": "/research/briefs/2026-11-09.html" }],
       "added": "2026-11-09"
+    },
+    {
+      "id": "brief-2026-12-14",
+      "tag": "Weekly",
+      "title": "Week of 2026-12-14: why judge panels can lose to a single judge, and a randomized way to test what contamination actually costs",
+      "summary": "5 new entries, 0 updates. The strongest shows that a majority vote across LLM judges can trail a single well-chosen judge, and proves why votes alone can't tell you which will happen.",
+      "links": [{ "label": "Read brief", "url": "/research/briefs/2026-12-14.html" }],
+      "added": "2026-12-14"
     }
   ]
 }

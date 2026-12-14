@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Weekly brief for the week of 2026-12-14: new work on agent evaluation and statistical methods.">
+  <title>Brief 2026-12-14 — Chloe Yang</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="page-head">
+      <p class="kicker">Weekly brief · 2026-12-14</p>
+      <h1>Why judge panels can lose to a single judge, and a randomized way to test what contamination actually costs</h1>
+      <p class="lede">5 new entries, 0 updates. The strongest shows that a majority vote across LLM judges can trail a single well-chosen judge, and proves why votes alone can't tell you which will happen.</p>
+      <p class="meta"><a href="/research/briefs/">← All briefs</a> · Covers 2026-12-07 to 2026-12-14</p>
+    </div>
+
+    <div class="prose">
+      <h2>New this week</h2>
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">LLM Judges</span></div>
+        <p class="entry-title"><a href="/research/#majority-vote-judge-panels-hurt">When Majority Vote Hurts: LLM-Judge Panels Can Trail a Single Judge under Frozen Evaluation Protocols</a></p>
+        <p class="entry-summary"><b>Method:</b> Cross-fitting to select a judge from labeled data, cluster confidence intervals on the accuracy gap, and a minimax identifiability proof showing judge accuracy and error dependence can't be recovered from unlabeled votes alone.</p>
+        <p class="entry-summary"><b>Why it matters:</b> "LLM-as-a-jury" is widely assumed to beat any single judge; on a pre-registered agent-trace evaluation it didn't, and the paper proves panels need labeled auditing rather than trust in agreement.</p>
+        <span class="entry-venue">Wang et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.11523">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Uncertainty</span></div>
+        <p class="entry-title"><a href="/research/#benchmarks-as-measurement-instruments">Benchmarks as Measurement Instruments: Quantifying Signal and Noise for More Efficient AI Evaluations Under Distribution Shift</a></p>
+        <p class="entry-summary"><b>Method:</b> Generalizability Theory, decomposing benchmark score variance into model signal and measurement error, separately for reliability (model comparisons) and dependability (performance on new tasks).</p>
+        <p class="entry-summary"><b>Why it matters:</b> Across 127 benchmarks, reliability often falls as top models converge in ability — only 44% of eligible benchmarks can reliably separate the current top ten — and a signal-informed item selector cuts evaluation cost while preserving reliability.</p>
+        <span class="entry-venue">Hardy et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.12308">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#trace-contamination-effect-estimation">A Randomized Framework for Validating Benchmark Contamination Claims</a></p>
+        <p class="entry-summary"><b>Method:</b> TRACE: trains two copies of a model under the same recipe and randomly assigns each benchmark item to one copy, so comparing the copies on the same item isolates the causal effect of training-data exposure.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Detecting that a model saw a benchmark item doesn't tell you whether that inflated its score — exposure only measurably raised accuracy above a retention threshold, so contamination audits alone can overstate how inflated a score is.</p>
+        <span class="entry-venue">Lbath &amp; Amini · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.13256">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#multiplicity-amnesia-data-agents">Multiplicity Amnesia and Paralysis in LLM Data Agents</a></p>
+        <p class="entry-summary"><b>Method:</b> Pre-registered studies on synthetic data warehouses with known ground truth, scored with one-sided Fisher's exact and Holm-corrected tests for false positives under uncorrected multiple testing.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Unassisted LLM agents running open-ended subgroup analysis report spurious findings on most null warehouses; a multiplicity-tracking ledger or a prompted-statistician baseline controls the false-positive rate while keeping most of the true signal.</p>
+        <span class="entry-venue">Eldridge et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.15333">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Comparing Agents</span></div>
+        <p class="entry-title"><a href="/research/#judging-robot-arena-vlm">Judging the Robot Arena: Cheap Video-Language Models versus Human A/B Votes</a></p>
+        <p class="entry-summary"><b>Method:</b> Agreement rates against human votes and Kendall's-tau stability of the resulting leaderboard, plus a prediction-powered hybrid estimator combining judge and human votes.</p>
+        <p class="entry-summary"><b>Why it matters:</b> On 3,879 real-robot arena sessions, the judge-human correlation caps the hybrid estimator at about 1.5x the efficiency of human votes alone — cheap VLM judges can triage an arena, but not yet replace it.</p>
+        <span class="entry-venue">Bakshi &amp; Bose · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.02846">[Source]</a></span>
+      </article>
+
+      <h2>Considered, not added</h2>
+      <ul>
+        <li>Recursive Self-Improvement of Large Language Models: A Meta-Analysis (arXiv 2612.14864): a meta-analysis of training-loop effect sizes on benchmark accuracy, not a method for evaluating agents or LLMs.</li>
+        <li>Freehand: The Bitter Lesson Comes to Agent Harnesses (arXiv 2612.02442): an agent-harness systems paper; its significance testing is a supporting appendix, not the paper's contribution.</li>
+        <li>Interpolation and Separability Thresholds of Bradley-Terry Regression on Comparison Graphs (arXiv 2612.03258): a theoretical result on Bradley-Terry regression; language-model features appear only as one experimental example, not an evaluation of agents or LLMs.</li>
+        <li>Rethinking Text Simplification Evaluation as Preference Learning (arXiv 2612.06254): introduces a new learned metric for one NLP task, but the abstract names no specific statistical method beyond "preference learning plus an uncertainty estimate."</li>
+        <li>Building concordant, contamination-resistant synthetic replacements for private clinical LLM benchmarks (arXiv 2612.15517): its citation date (2026-08-24) falls outside this week's window, and it is narrowly scoped to private clinical benchmarks.</li>
+      </ul>
+    </div>
+
+    <footer class="site-foot">© Chloe Yang · Drafted by an agent, reviewed before publishing. The linked source is the authority.</footer>
+  </div>
+  <script src="/assets/site-nav.js"></script>
+</body>
+</html>
