@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Weekly brief for the week of 2026-12-21: new work on agent evaluation and statistical methods.">
+  <title>Brief 2026-12-21 — Chloe Yang</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="page-head">
+      <p class="kicker">Weekly brief · 2026-12-21</p>
+      <h1>Finite-sample pass@k intervals, a rethink of IRT for LLM leaderboards, and a correction for LLM-judge pass rates</h1>
+      <p class="lede">8 new entries this week, led by a finite-sample confidence-interval method for pass@k differences and a reformulation of item response theory for the few-models/many-items regime that LLM evaluation actually sits in.</p>
+      <p class="meta"><a href="/research/briefs/">← All briefs</a> · Covers 2026-12-14 to 2026-12-21</p>
+    </div>
+
+    <div class="prose">
+      <h2>New this week</h2>
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Reliability</span></div>
+        <p class="entry-title"><a href="/research/#finite-sample-pass-at-k-inference">Finite-Sample Inference for Pass@k Differences on Fixed Language Model Benchmarks</a></p>
+        <p class="entry-summary"><b>Method:</b> A fractional-weight finite-sample variance estimator for the difference in pass@k between two models, needing only per-question success counts from independent runs.</p>
+        <p class="entry-summary"><b>Why it matters:</b> On 1,060 math questions, simultaneous 95% lower bounds stay positive across most tested k, under both independence and arbitrary cross-model dependence — a rare case of an honest interval around a pass@k comparison.</p>
+        <span class="entry-venue">Tseng · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.28138">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#item-marginalized-irt">Rethinking Item Response Theory for LLM Evaluation with Item-Marginalized Maximum Likelihood</a></p>
+        <p class="entry-summary"><b>Method:</b> Item-marginalized IRT, which treats model ability as fixed and benchmark items as the random effect — the opposite of classical IRT's assumption of many examinees and few items.</p>
+        <p class="entry-summary"><b>Why it matters:</b> With 12 models, this cuts Kendall ranking loss by 56% relative to standard person-marginalized IRT, which is built for the wrong regime when a benchmark has far more items than models.</p>
+        <span class="entry-venue">Cong et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.29610">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#task-formulation-mllm-ranking">Same Image, Different Ranking: Task Formulation Matters in MLLM Evaluation</a></p>
+        <p class="entry-summary"><b>Method:</b> Controlled benchmark variants holding visual content and semantic goals fixed while varying task formulation (binary/multiple-choice/open-ended), plus a formulation-aware IRT subset-selection method.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Model rankings shift with formulation alone, even on verified semantically-equivalent items, which argues against trusting a single leaderboard score as a stable capability measure.</p>
+        <span class="entry-venue">Maimon et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.29722">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">LLM Judges</span></div>
+        <p class="entry-title"><a href="/research/#judge-scores-assurance-evidence">From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics</a></p>
+        <p class="entry-summary"><b>Method:</b> A bias correction for LLM-judge pass rates and their confidence intervals that accounts for the judge's own class-specific error rates, plus a six-element minimum reporting standard.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Reanalyzing JailbreakBench, the judge-reported 34.0% attack success rate for GPT-4 corrects to 27.0% (95% CI 15.1-39.0%) — a result that moves across a deployment threshold once corrected.</p>
+        <span class="entry-venue">Rizzuto et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.25066">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Reliability</span></div>
+        <p class="entry-title"><a href="/research/#prof-rlvr-diagnostic">Does PROF Fix What It Claims? A Diagnostic Evaluation of Process Consistency Filtering in RLVR</a></p>
+        <p class="entry-summary"><b>Method:</b> Pass@k against a base-model anchor, paired bootstrap significance tests, and multi-judge consistency scoring, applied to an independent reimplementation of a published RLVR method.</p>
+        <p class="entry-summary"><b>Why it matters:</b> A worked example of how a claimed fix can fail under scrutiny: the reported gain can't be attributed to the claimed mechanism once a near-zero baseline gain and disagreeing judges are accounted for.</p>
+        <span class="entry-venue">Chowdhury et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.22800">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#m3-detect-contamination-audit">M3-DETECT: Black-Box Auditing of Benchmark Contamination in Medical Multimodal Large Language Models</a></p>
+        <p class="entry-summary"><b>Method:</b> A three-layer black-box contamination audit using only generated outputs, with a shuffled-pairing control to separate genuine training-data recall from generic domain language.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Shuffling the image-report pairing suppresses the contamination signal and restores it under the true pairing, with no observed false positives on held-out controls — a usable contamination check when model internals aren't available.</p>
+        <span class="entry-venue">Yang et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.28670">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#psychometric-item-pretesting-synthetic">Distribution-Based Synthetic Responses Support Psychometric Item Pretesting</a></p>
+        <p class="entry-summary"><b>Method:</b> Prompts LLMs for full probability distributions over Likert responses, then samples synthetic respondent data to calibrate item response theory models and assemble short test forms.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Across six scales, synthetic calibrations agree reasonably (though imperfectly) with real human calibrations, suggesting a way to narrow item banks before costly human pretesting.</p>
+        <span class="entry-venue">Watson et al. · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.29211">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#compression-tax-quantization-audit">The Compression Tax: An Audit of How Post-Training Quantization Redistributes Safety and Fairness Failures in Open Language Models</a></p>
+        <p class="entry-summary"><b>Method:</b> A pre-registered two-directional refusal-pattern hypothesis test with multiple-comparison correction, applied to three open model families at BF16, INT8, and NF4.</p>
+        <p class="entry-summary"><b>Why it matters:</b> The pre-registration discipline matters here: none of the flagged group-level contrasts survive correction, which would have been easy to overclaim without it.</p>
+        <span class="entry-venue">Sagtani &amp; Garg · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.24159">[Source]</a></span>
+      </article>
+
+      <h2>Considered, not added</h2>
+      <ul>
+        <li>Should the Gate Read the Agent's Explanation? A Pre-Registered Test of Correlated Failure in LLM Action Gates (arXiv:2612.29776): a well-designed pre-registered experiment, but it's testing a safety-gate design choice rather than contributing an evaluation method or benchmark.</li>
+        <li>Do LLM Judges Agree With Experts? An LLM-as-a-Judge Audit of Medical AI Agent Benchmarks (arXiv:2612.27710): the authors call their checklist exploratory and note the LLM coders had information the experts didn't, so the comparison can't show which labels are correct; overlaps with judge-agreement work already in the catalog.</li>
+        <li>Benchmarking Video Reward Models Against Human Preference (arXiv:2612.24019): a solid empirical comparison of reward models against human preference leaderboards, but no new statistical method.</li>
+      </ul>
+    </div>
+
+    <footer class="site-foot">© Chloe Yang · Drafted by an agent, reviewed before publishing. The linked source is the authority.</footer>
+  </div>
+  <script src="/assets/site-nav.js"></script>
+</body>
+</html>
