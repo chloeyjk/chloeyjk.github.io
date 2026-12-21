@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-09",
+  "updated": "2026-12-21",
   "items": [
     {
       "id": "error-bars-for-evals",
@@ -643,6 +643,86 @@
       "venue": "METR blog · Nov 2026",
       "links": [{ "label": "Blog", "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" }],
       "added": "2026-11-09"
+    },
+    {
+      "id": "finite-sample-pass-at-k-inference",
+      "tag": "Reliability",
+      "topics": ["multi-trial", "uncertainty"],
+      "title": "Finite-Sample Inference for Pass@k Differences on Fixed Language Model Benchmarks",
+      "summary": "Gives finite-sample confidence intervals for the difference in pass@k between two models on the same fixed question set, using a fractional-weight variance estimator that needs only per-question success counts from independent runs. On 1,060 math questions with 128 attempts per model, simultaneous 95% lower bounds stay positive across most tested budgets k, both assuming independence and allowing arbitrary cross-model dependence.",
+      "venue": "Tseng · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.28138" }],
+      "added": "2026-12-21"
+    },
+    {
+      "id": "item-marginalized-irt",
+      "tag": "Validity",
+      "topics": ["validity"],
+      "title": "Rethinking Item Response Theory for LLM Evaluation with Item-Marginalized Maximum Likelihood",
+      "summary": "Argues that standard item response theory was built for many examinees and few items, which fits poorly when LLM evaluation instead compares a handful of models against thousands of benchmark items, and proposes item-marginalized IRT that treats model ability as fixed and benchmark items as the random effect. With 12 models, the item-marginalized fit cuts Kendall ranking loss by 56% relative to the standard person-marginalized model.",
+      "venue": "Cong et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.29610" }],
+      "added": "2026-12-21"
+    },
+    {
+      "id": "task-formulation-mllm-ranking",
+      "tag": "Validity",
+      "topics": ["validity"],
+      "title": "Same Image, Different Ranking: Task Formulation Matters in MLLM Evaluation",
+      "summary": "Shows that reformulating the same visual-question items as binary, multiple-choice, or open-ended tasks shifts which model wins, even when the items are verified semantically equivalent, and proposes a formulation-aware item-response-theory method for selecting cheaper evaluation subsets. Argues leaderboards should report formulation-conditional rankings instead of a single aggregate score.",
+      "venue": "Maimon et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.29722" }],
+      "added": "2026-12-21"
+    },
+    {
+      "id": "judge-scores-assurance-evidence",
+      "tag": "LLM Judges",
+      "topics": ["judges", "uncertainty"],
+      "title": "From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics",
+      "summary": "Shows that raw LLM-as-a-judge pass rates and their confidence intervals are biased and understate uncertainty unless corrected for the judge's own class-specific error rates, and restates the correction needed to fix this. Reanalyzing JailbreakBench, the judge-reported 34.0% attack success rate for GPT-4 corrects to 27.0% (95% CI 15.1-39.0%); proposes a six-element minimum reporting standard for judge-based metrics.",
+      "venue": "Rizzuto et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.25066" }],
+      "added": "2026-12-21"
+    },
+    {
+      "id": "prof-rlvr-diagnostic",
+      "tag": "Reliability",
+      "topics": ["multi-trial", "paired"],
+      "title": "Does PROF Fix What It Claims? A Diagnostic Evaluation of Process Consistency Filtering in RLVR",
+      "summary": "Reimplements a process-reward filtering method for RL math training and checks its claimed gains with pass@k against a base-model anchor, paired bootstrap significance tests, and multi-judge consistency scoring, finding the reported gain can't be attributed to the claimed mechanism once a near-zero baseline gain and disagreeing judges are accounted for. Argues RLVR accuracy claims should always be reported alongside pass@k, paired significance tests, and multi-judge faithfulness scores.",
+      "venue": "Chowdhury et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.22800" }],
+      "added": "2026-12-21"
+    },
+    {
+      "id": "m3-detect-contamination-audit",
+      "tag": "Validity",
+      "topics": ["validity"],
+      "title": "M3-DETECT: Black-Box Auditing of Benchmark Contamination in Medical Multimodal Large Language Models",
+      "summary": "Introduces a black-box contamination audit using only generated outputs, testing whether a model's apparent recovery of distinctive report content depends on the correct image-report pairing rather than generic clinical language. Shuffling the pairing suppresses the contamination signal and restores it under the originally-trained-on pairing, with no observed false positives on held-out controls.",
+      "venue": "Yang et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.28670" }],
+      "added": "2026-12-21"
+    },
+    {
+      "id": "psychometric-item-pretesting-synthetic",
+      "tag": "Validity",
+      "topics": ["validity"],
+      "title": "Distribution-Based Synthetic Responses Support Psychometric Item Pretesting",
+      "summary": "Prompts LLMs for full probability distributions over plausible Likert responses rather than single point estimates, then samples synthetic respondent data to calibrate item response theory models and assemble short test forms before costly human pretesting. Across six psychometric scales, the synthetic calibrations agree reasonably, though imperfectly, with calibrations from real human samples, and the resulting short forms are comparable to or better than standard ones.",
+      "venue": "Watson et al. · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.29211" }],
+      "added": "2026-12-21"
+    },
+    {
+      "id": "compression-tax-quantization-audit",
+      "tag": "Validity",
+      "topics": ["validity"],
+      "title": "The Compression Tax: An Audit of How Post-Training Quantization Redistributes Safety and Fairness Failures in Open Language Models",
+      "summary": "Audits whether post-training quantization (BF16 to INT8/NF4) redistributes safety and fairness failures across demographic groups in three open model families, pre-registering a two-directional refusal-pattern hypothesis and applying multiple-comparison correction to the group-level contrasts. Finds the quantization cost is family-specific, no model shows the pre-registered pattern, and the flagged contrasts don't survive correction; recommends quantized releases report per-group deltas against the full-precision baseline.",
+      "venue": "Sagtani & Garg · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.24159" }],
+      "added": "2026-12-21"
     }
   ]
 }
