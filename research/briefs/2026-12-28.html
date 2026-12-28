@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Weekly brief for the week of 2026-12-28: new work on agent evaluation and statistical methods.">
+  <title>Brief 2026-12-28 — Chloe Yang</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="page-head">
+      <p class="kicker">Weekly brief · 2026-12-28</p>
+      <h1>Item response theory gets a geometry fix, and a finite-sample interval for pass@k differences</h1>
+      <p class="lede">3 new entries, 1 update. The strongest rethinks item response theory's estimation for the regime LLM evaluation actually has — few models, many items — and cuts ranking error sharply.</p>
+      <p class="meta"><a href="/research/briefs/">← All briefs</a> · Covers 2026-12-17 to 2026-12-28</p>
+    </div>
+
+    <div class="prose">
+      <h2>New this week</h2>
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#item-marginalized-irt">Rethinking Item Response Theory for LLM Evaluation with Item-Marginalized Maximum Likelihood</a></p>
+        <p class="entry-summary"><b>Method:</b> Item-marginalized maximum-likelihood estimation for IRT, treating model abilities as fixed targets and benchmark items as random effects — the reverse of the usual many-examinees/few-items setup.</p>
+        <p class="entry-summary"><b>Why it matters:</b> With only 12 models, it cuts average Kendall ranking loss by 56% versus conventional person-marginalized IRT, and improves benchmark distillation from a few dozen fully evaluated models. Accepted at ICLR 2027.</p>
+        <span class="entry-venue">Cong et al. · arXiv 2026, accepted ICLR 2027</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.29610">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Reliability</span></div>
+        <p class="entry-title"><a href="/research/#finite-sample-pass-at-k-inference">Finite-Sample Inference for Pass@k Differences on Fixed Language Model Benchmarks</a></p>
+        <p class="entry-summary"><b>Method:</b> Finite-sample confidence intervals for the difference in two models' pass@k rates, built from per-question success counts under independent or paired sampling, with explicit bounds for arbitrary cross-model dependence.</p>
+        <p class="entry-summary"><b>Why it matters:</b> On 1,060 math questions with 128 attempts per model, simultaneous 95% lower bounds stay positive across a wide range of budgets k, giving a concrete recipe for comparing models at a chosen k without relying on asymptotics.</p>
+        <span class="entry-venue">Tseng · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.28138">[Source]</a></span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="pill">Validity</span></div>
+        <p class="entry-title"><a href="/research/#measurement-sensitivity-post-training-eval">When the Gain Is in the Ruler: Criteria, Sampling, and Models: Quantifying Measurement Sensitivity in Post-Training and Agent Evaluation</a></p>
+        <p class="entry-summary"><b>Method:</b> Audits a production post-training evaluation pipeline for scoring-criterion, label-attribution, observation-window, and reference-label instability, isolating each with matched subsets and an exact McNemar test.</p>
+        <p class="entry-summary"><b>Why it matters:</b> Scoring-criterion choice drives far more disagreement (39.4%) than sampling noise (13.1%) or model family (12.1%); two LoRA adapters trained on different rubric versions disagree on 74.8% of held-out items versus 4.6% for a seed change alone (exact McNemar p = 4.0e-28).</p>
+        <span class="entry-venue">Xin &amp; Chen · arXiv 2026</span>
+        <span class="entry-links"><a href="https://arxiv.org/abs/2612.16742">[Source]</a></span>
+      </article>
+
+      <h2>Progress</h2>
+      <ul>
+        <li><a href="/research/#speculative-evaluation-stochastic-llms">Speculative Evaluation of Stochastic LLMs</a>: Accepted to NeurIPS 2026 (<a href="https://neurips.cc/virtual/2026/178318">source</a>)</li>
+      </ul>
+
+      <h2>Considered, not added</h2>
+      <ul>
+        <li>Anthropic, "Aligning Claude" / alignment evaluations reports (Dec 21, 2026): describes four evaluation types and their limits, but no statistical method (agreement measure, estimator, or interval) is part of the contribution.</li>
+        <li>METR, "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models" (Dec 22, 2026): a qualitative safety assessment from embedded access; no statistical method is a real part of the contribution.</li>
+        <li>"End-to-End Scaling Ladders via Item-Response Scaling Laws" (arXiv 2612.36051, Dec 22, 2026): uses item-response capability estimates as a link function, but its contribution is a scaling law for pretraining compute, not an evaluation method.</li>
+        <li>"Beyond Leaderboard Ranks: Selecting Software Engineering Agents Under Budget Constraints" (arXiv 2611.21515, Nov 16, 2026) and "A Hierarchical Statistical Framework for Evaluating Agent Reliability" (arXiv 2611.19614, Nov 14, 2026): strong statistical-method candidates, but both fall outside this week's 7-day window — worth a look in a catch-up pass, since the last brief predates them by seven weeks.</li>
+      </ul>
+    </div>
+
+    <footer class="site-foot">© Chloe Yang · Drafted by an agent, reviewed before publishing. The linked source is the authority.</footer>
+  </div>
+  <script src="/assets/site-nav.js"></script>
+</body>
+</html>
