@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-09",
+  "updated": "2026-12-28",
   "items": [
     {
       "id": "error-bars-for-evals",
@@ -262,7 +262,10 @@
       "summary": "Allocates a fixed rollout budget across benchmark tasks with a hierarchical Bayesian model of task-level success and Neyman allocation, cutting the variance of benchmark score estimates by roughly 13-34% versus sampling every task equally.",
       "venue": "Shen et al. · arXiv 2026",
       "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2609.28560" }],
-      "added": "2026-09-29"
+      "added": "2026-09-29",
+      "progress": [
+        { "at": "2026-12-28", "note": "Accepted to NeurIPS 2026.", "links": [{ "label": "NeurIPS", "url": "https://neurips.cc/virtual/2026/178318" }] }
+      ]
     },
     {
       "id": "rank-confidence-sequences",
@@ -643,6 +646,36 @@
       "venue": "METR blog · Nov 2026",
       "links": [{ "label": "Blog", "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" }],
       "added": "2026-11-09"
+    },
+    {
+      "id": "finite-sample-pass-at-k-inference",
+      "tag": "Reliability",
+      "topics": ["multi-trial", "uncertainty"],
+      "title": "Finite-Sample Inference for Pass@k Differences on Fixed Language Model Benchmarks",
+      "summary": "Derives finite-sample confidence intervals, built only from per-question success counts, for the difference in two models' pass@k rates under independent or paired sampling; on 1,060 math questions with 128 attempts per model, simultaneous 95% lower bounds stay positive across a range of budgets k.",
+      "venue": "Tseng · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.28138" }],
+      "added": "2026-12-28"
+    },
+    {
+      "id": "item-marginalized-irt",
+      "tag": "Validity",
+      "topics": ["validity"],
+      "title": "Rethinking Item Response Theory for LLM Evaluation with Item-Marginalized Maximum Likelihood",
+      "summary": "Shows that conventional item response theory estimation, built for many examinees and few items, is mismatched to LLM evaluation's usual regime of few models and many benchmark items, and introduces an item-marginalized maximum-likelihood estimator that cuts Kendall ranking loss by 56% with only 12 models.",
+      "venue": "Cong et al. · arXiv 2026, accepted ICLR 2027",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.29610" }],
+      "added": "2026-12-28"
+    },
+    {
+      "id": "measurement-sensitivity-post-training-eval",
+      "tag": "Validity",
+      "topics": ["validity", "judges"],
+      "title": "When the Gain Is in the Ruler: Criteria, Sampling, and Models: Quantifying Measurement Sensitivity in Post-Training and Agent Evaluation",
+      "summary": "Audits a production agent's post-training evaluation pipeline and finds scoring-criterion choices drive far more disagreement than sampling noise or model family (39.4% vs 13.1% vs 12.1% on a matched subset); an exact McNemar test shows two LoRA adapters trained on different rubric versions disagree on 74.8% of held-out items, versus 4.6% for a mere seed change.",
+      "venue": "Xin & Chen · arXiv 2026",
+      "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2612.16742" }],
+      "added": "2026-12-28"
     }
   ]
 }
